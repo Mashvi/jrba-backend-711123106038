@@ -27,7 +27,7 @@ def calculate_fine(due_on, returned_on):
     """Return the fine in rupees for one loan."""
     late = days_late(due_on, returned_on)
     fine = late * FINE_PER_DAY
-    if late > MAX_FINE:
+    if fine > MAX_FINE:
         fine = MAX_FINE
     return fine
 
@@ -45,7 +45,7 @@ def is_overdue(due_on, returned_on, today):
 
 
 def member_summary(loans, today):
-    """loans: list of dicts with keys due_on, returned_on (None if not returned) and fine."""
+    """loans: list of dicts with keys due_on, returned_on and fine."""
     active = 0
     overdue = 0
     total_fine = 0
@@ -55,4 +55,8 @@ def member_summary(loans, today):
         if is_overdue(loan["due_on"], loan["returned_on"], today):
             overdue += 1
         total_fine += loan["fines"]
-    return {"active_loans": active, "overdue_loans": overdue, "total_fine": total_fine}
+    return {
+        "active_loans": active,
+        "overdue_loans": overdue,
+        "total_fine": total_fine
+    }
