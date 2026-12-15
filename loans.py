@@ -55,7 +55,7 @@ def member_summary(loans, today):
             active += 1
         if is_overdue(loan["due_on"], loan["returned_on"], today):
             overdue += 1
-        total_fine += loan["fines"]
+        total_fine += loan["fine"]
     return {
         "active_loans": active,
         "overdue_loans": overdue,
