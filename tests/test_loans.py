@@ -5,10 +5,10 @@ from loans import (
     can_borrow,
     due_date,
     days_late,
-    calculate_fine
+    calculate_fine,
+    is_overdue
 )
 
-can_borrow,
 
 def test_due_date_is_14_days_later():
     assert due_date("2026-12-06") == "2026-12-20"
@@ -24,3 +24,10 @@ def test_fine_is_capped_at_100():
 def test_member_cannot_borrow_when_holding_three_books():
     assert can_borrow(2) is True
     assert can_borrow(3) is False
+
+def test_book_is_overdue():
+    assert is_overdue("2026-11-24", None, "2026-12-06") is True
+
+
+def test_book_is_not_overdue_on_due_date():
+    assert is_overdue("2026-12-06", None, "2026-12-06") is False
